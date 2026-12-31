@@ -7,7 +7,8 @@ import { useAuth } from 'context/AuthContext';
 import { AppText } from 'components/AppText';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/query/queryKeys';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 interface NotificationProps {
   from: string;
 }
@@ -15,6 +16,21 @@ interface NotificationProps {
 export const NotificationButton = (props: NotificationProps) => {
   const { colors } = useTheme();
   const { user } = useAuth();
+  const wrappedSeenKey = user?.id ? `topfive_wrapped_2026_seen_${user.id}` : null;
+  const [hasUnseenWrapped, setHasUnseenWrapped] = useState(false);
+
+  const refreshWrappedStatus = useCallback(async () => {
+    if (!wrappedSeenKey) {
+      setHasUnseenWrapped(false);
+      return;
+    }
+
+    try {
+      setHasUnseenWrapped((await AsyncStorage.getItem(wrappedSeenKey)) !== 'true');
+    } catch (error) {
+      console.error('Error comprobando si el Wrapped ya se ha visto:', error);
+    }
+  }, [wrappedSeenKey]);
   const { data: notificationCount = 0, refetch } = useQuery({
     queryKey: queryKeys.notificationCount(user?.id),
     queryFn: () => notificationServices.countUnreadNotifications(user!.id),
@@ -32,15 +48,17 @@ export const NotificationButton = (props: NotificationProps) => {
     useCallback(() => {
       if (!user?.id) return;
 
+      void refreshWrappedStatus();
       if (hasFocusedOnce.current) {
         refetch();
       }
       hasFocusedOnce.current = true;
-    }, [refetch, user?.id])
+    }, [refetch, refreshWrappedStatus, user?.id])
   );
 
-  const visibility = notificationCount > 0;
-  const displayCount = notificationCount > 10 ? '10+' : notificationCount.toString();
+  const displayCountValue = notificationCount + (hasUnseenWrapped ? 1 : 0);
+  const visibility = displayCountValue > 0;
+  const displayCount = displayCountValue > 10 ? '10+' : displayCountValue.toString();
   return (
     <Pressable
       className="rounded-full p-3"
