@@ -1,4 +1,5 @@
-import { FlatList, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { Screen } from 'components/Screen';
 import { ReturnButton } from 'components/ReturnButton';
@@ -42,6 +43,22 @@ export default function NotificationsScreen() {
       <ReturnButton route={`/(tabs)/${from}`} title={t('notifications.title')} />
       <FlatList
         data={notifications}
+        ListHeaderComponent={() => (
+          <TouchableOpacity onPress={() => router.push('/topfiveWrapped')} activeOpacity={0.85} className="mb-4 mt-2 overflow-hidden rounded-2xl" accessibilityRole="button" accessibilityLabel={t('wrapped.open')}>
+            <LinearGradient
+              colors={['#43D6B2', colors.accent]}
+              start={{ x: 0, y: 0.5 }}
+              end={{ x: 1, y: 0.5 }}
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 16 }}>
+              <View className="mr-3 flex-1">
+                <AppText style={{ color: '#fff', fontSize: 12, fontWeight: '700', letterSpacing: 1 }}>TOPFIVE · 2026</AppText>
+                <AppText className="mt-1" style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>{t('wrapped.open')}</AppText>
+                <AppText className="mt-1" style={{ color: '#fff', opacity: 0.88 }}>{t('wrapped.notificationSubtitle')}</AppText>
+              </View>
+              <ScalableMaterialIcons name="auto-awesome" size={30} color="#fff" />
+            </LinearGradient>
+          </TouchableOpacity>
+        )}
         className="px-3"
         keyExtractor={(item) => item.key}
         showsVerticalScrollIndicator={false}

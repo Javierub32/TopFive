@@ -237,63 +237,62 @@
     "savingError": "Error saving.",
     "updatingSuccessDescription": "You have updated {{titulo}} in your collection.",
     "savingSuccessDescription": "You have added {{titulo}} to your collection.",
-    "book":{
-        "invalidPages": "Invalid number of pages.",
-        "invalidPagesDescription": "The number of pages cannot be greater than 3031. Please enter a valid number.",
-        "updatingErrorDescription": "There was a problem updating the book. Please try again.",
-        "thisBook": "this book",
-        "alreadyInCollection": "This book is already in your collection.",
-        "savingErrorDescription": "There was a problem saving the book. Please try again.",
-        "theBook": "the book",
-        "bookDetails": "Book details"
+    "book": {
+      "invalidPages": "Invalid number of pages.",
+      "invalidPagesDescription": "The number of pages cannot be greater than 3031. Please enter a valid number.",
+      "updatingErrorDescription": "There was a problem updating the book. Please try again.",
+      "thisBook": "this book",
+      "alreadyInCollection": "This book is already in your collection.",
+      "savingErrorDescription": "There was a problem saving the book. Please try again.",
+      "theBook": "the book",
+      "bookDetails": "Book details"
     },
     "film": {
-        "updatingErrorDescription": "There was a problem updating the film. Please try again.",
-        "thisFilm": "this film",
-        "alreadyInCollection": "This film is already in your collection.",
-        "savingErrorDescription": "There was a problem saving the film. Please try again.",
-        "theFilm": "the film",
-        "filmDetails": "Film details"
+      "updatingErrorDescription": "There was a problem updating the film. Please try again.",
+      "thisFilm": "this film",
+      "alreadyInCollection": "This film is already in your collection.",
+      "savingErrorDescription": "There was a problem saving the film. Please try again.",
+      "theFilm": "the film",
+      "filmDetails": "Film details"
     },
     "game": {
-        "updatingErrorDescription": "There was a problem updating the game. Please try again.",
-        "thisGame": "this game",
-        "alreadyInCollection": "This game is already in your collection.",
-        "savingErrorDescription": "There was a problem saving the game. Please try again.",
-        "theGame": "the game",
-        "gameDetails": "Game details"
+      "updatingErrorDescription": "There was a problem updating the game. Please try again.",
+      "thisGame": "this game",
+      "alreadyInCollection": "This game is already in your collection.",
+      "savingErrorDescription": "There was a problem saving the game. Please try again.",
+      "theGame": "the game",
+      "gameDetails": "Game details"
     },
     "serie": {
-        "updatingErrorDescription": "There was a problem updating the series. Please try again.",
-        "alreadyInCollection": "This series is already in your collection.",
-        "savingErrorDescription": "There was a problem saving the series. Please try again.",
-        "theSerie": "the series",
-        "serieDetails": "Series details"
+      "updatingErrorDescription": "There was a problem updating the series. Please try again.",
+      "alreadyInCollection": "This series is already in your collection.",
+      "savingErrorDescription": "There was a problem saving the series. Please try again.",
+      "theSerie": "the series",
+      "serieDetails": "Series details"
     },
     "albums": {
-        "updatingErrorDescription": "There was a problem updating the album. Please try again.",
-        "alreadyInCollection": "This album is already in your collection.",
-        "savingErrorDescription": "There was a problem saving the album. Please try again.",
-        "theAlbum": "the album",
-        "albumDetails": "Album details"
+      "updatingErrorDescription": "There was a problem updating the album. Please try again.",
+      "alreadyInCollection": "This album is already in your collection.",
+      "savingErrorDescription": "There was a problem saving the album. Please try again.",
+      "theAlbum": "the album",
+      "albumDetails": "Album details"
     },
     "addToList": "Add to {{listName}}",
     "list": "list",
     "lists": {
-        "listNameCantBeEmpty": "The list name cannot be empty.",
-        "listHasBeenUpdated": "The list {{listName}} has been updated successfully.",
-        "listLoadingError": "Could not load the list details. Please try again.",
-        "updateList": "Update your list",
-        "createList": "Create your list",
-        "listName": "List name",
-        "listNamePlaceholder": "E.g.: Essential films",
-        "description": "Description",
-        "descriptionPlaceholder": "Describe the content of this list...",
-        "listDetails": "List details",
-        "onThisList": "on this list",
-        "labeled": "Labeled",
-        "labeledDescription": "The contents of the list will show whether they are completed, pending, or in progress"
-    
+      "listNameCantBeEmpty": "The list name cannot be empty.",
+      "listHasBeenUpdated": "The list {{listName}} has been updated successfully.",
+      "listLoadingError": "Could not load the list details. Please try again.",
+      "updateList": "Update your list",
+      "createList": "Create your list",
+      "listName": "List name",
+      "listNamePlaceholder": "E.g.: Essential films",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe the content of this list...",
+      "listDetails": "List details",
+      "onThisList": "on this list",
+      "labeled": "Labeled",
+      "labeledDescription": "The contents of the list will show whether they are completed, pending, or in progress"
     },
     "ready": "Ready",
     "lastTime": "Last time",
@@ -307,17 +306,17 @@
     "currentEpisode": "Current episode",
     "reviewPlaceholder": "Write your opinion...",
     "views": "Views",
-    "comment":"comments",
+    "comment": "comments",
     "commentPlaceholder": "Write a comment...",
     "noComments": "No comments yet",
     "loadMoreComments": "Load more comments",
     "commentsLoadingError": "Error loading comments",
     "deleteComment": {
-        "title": "Confirm deletion",
-        "description": "Are you sure you want to delete this comment?",
-        "successTitle": "Comment deleted",
-        "resourceDeletedDescription": "You have successfully deleted the comment.",
-        "failedToDelete": "Could not delete the comment. Please try again later."
+      "title": "Confirm deletion",
+      "description": "Are you sure you want to delete this comment?",
+      "successTitle": "Comment deleted",
+      "resourceDeletedDescription": "You have successfully deleted the comment.",
+      "failedToDelete": "Could not delete the comment. Please try again later."
     }
   },
   "search": {
@@ -668,5 +667,35 @@
     "empty": "This user has no recent activity",
     "noImage": "No image",
     "profileTitle": "Recent activity"
+  },
+  "wrapped": {
+    "title": "TopFive Wrapped 2026",
+    "open": "Your 2026 Wrapped",
+    "notificationSubtitle": "See your year on TopFive",
+    "totalTitle": "Your year on TopFive",
+    "summaryTitle": "Your 2026 in review",
+    "completed": "completed this year",
+    "favoriteCategory": "Your top category",
+    "share": "Share",
+    "previous": "Previous",
+    "next": "Next",
+    "categories": {
+      "films": "Films",
+      "series": "Series",
+      "games": "Video games",
+      "books": "Books",
+      "albums": "Albums"
+    },
+    "totalLead": "In 2026, you reviewed",
+    "totalTail": "titles on TopFive!",
+    "cover": "Cover",
+    "user": "user",
+    "headlines": {
+      "films": "You watched the best films",
+      "series": "You fell in love with new series",
+      "games": "You played like never before",
+      "books": "You travelled to distant worlds in books",
+      "albums": "You listened to the best tracks"
+    }
   }
 }
