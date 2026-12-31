@@ -111,7 +111,7 @@ export default function TopFiveWrappedScreen() {
                   collapsable={false}
                   style={{
                     width: 360,
-                    height: 600,
+                    height: Math.min(600, (pageWidth - 8) * (16 / 9)),
                     maxWidth: '100%',
                     borderRadius: 28,
                     overflow: 'hidden',
