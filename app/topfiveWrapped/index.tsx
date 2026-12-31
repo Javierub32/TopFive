@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
 import { Image, ScrollView, TouchableOpacity, View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Screen } from 'components/Screen';
@@ -13,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from 'context/AuthContext';
 import { useResource, ResourceType } from 'hooks/useResource';
 import { useShareProfile } from 'src/ShareProfile/hooks/useShareProfile';
-import type { View as NativeView } from 'react-native';
+
 
 const CATEGORIES: { key: ResourceType; label: string; emoji: string }[] = [
   { key: 'pelicula', label: 'films', emoji: '🎬' },
@@ -32,7 +31,8 @@ export default function TopFiveWrappedScreen() {
   const { width } = useWindowDimensions();
   const year = 2026;
   const [activeIndex, setActiveIndex] = useState(0);
-  const cardRefs = useRef<(NativeView | null)[]>([]);
+  const cardRefs = useRef<(View | null)[]>([]);
+  const carouselRef = useRef<ScrollView | null>(null);
   const pageWidth = Math.min(width - 24, 384);
 
   const { data, isLoading } = useQuery({
@@ -90,6 +90,7 @@ export default function TopFiveWrappedScreen() {
       <ReturnButton route="/notifications?from=Profile" title={t('wrapped.title')} />
       <View className="flex-1 items-center px-3 pt-3">
         <ScrollView
+          ref={carouselRef}
           horizontal
           pagingEnabled
           showsHorizontalScrollIndicator={false}
@@ -137,7 +138,7 @@ export default function TopFiveWrappedScreen() {
                       <AppText style={{ color: '#fff', fontSize: 17, textAlign: 'center', opacity: 0.9 }}>
                         {t('wrapped.completed')}
                       </AppText>
-                      {isSummary && (
+                      {slide.kind === 'summary' && (
                         <View className="mt-8 rounded-2xl bg-white/20 px-5 py-4">
                           <AppText style={{ color: '#fff', fontSize: 15, textAlign: 'center' }}>
                             {t('wrapped.favoriteCategory')}
@@ -178,7 +179,7 @@ export default function TopFiveWrappedScreen() {
 
         <View className="mt-5 w-full flex-row gap-3">
           <TouchableOpacity
-            onPress={() => setActiveIndex((index) => Math.max(0, index - 1))}
+            onPress={() => carouselRef.current?.scrollTo({ x: Math.max(0, activeIndex - 1) * pageWidth, animated: true })}
             className="flex-1 items-center rounded-xl py-3"
             style={{ backgroundColor: colors.surfaceButton }}>
             <AppText style={{ color: colors.primaryText }}>{t('wrapped.previous')}</AppText>
@@ -194,7 +195,7 @@ export default function TopFiveWrappedScreen() {
             </AppText>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => setActiveIndex((index) => Math.min(slides.length - 1, index + 1))}
+            onPress={() => carouselRef.current?.scrollTo({ x: Math.min(slides.length - 1, activeIndex + 1) * pageWidth, animated: true })}
             className="flex-1 items-center rounded-xl py-3"
             style={{ backgroundColor: colors.surfaceButton }}>
             <AppText style={{ color: colors.primaryText }}>{t('wrapped.next')}</AppText>
