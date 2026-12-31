@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Image, ScrollView, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -12,6 +12,7 @@ import { useTheme } from 'context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from 'context/AuthContext';
 import { useResource, ResourceType } from 'hooks/useResource';
+import { iconAdapter } from 'src/Profile/adapters/iconAdapter';
 import { useShareProfile } from 'src/ShareProfile/hooks/useShareProfile';
 import type { ResourceMap } from 'hooks/useResource';
 
@@ -21,18 +22,22 @@ const CATEGORIES: {
   key: ResourceType;
   label: 'films' | 'series' | 'games' | 'books' | 'albums';
   color: string;
-  emoji: string;
   dateField: 'fechaVisionado' | 'fechaFin' | 'fechaEscucha';
 }[] = [
-  { key: 'pelicula', label: 'films', color: '#55A6FF', emoji: '🎬', dateField: 'fechaVisionado' },
-  { key: 'serie', label: 'series', color: '#FF5B83', emoji: '📺', dateField: 'fechaFin' },
-  { key: 'videojuego', label: 'games', color: '#FFC21C', emoji: '🎮', dateField: 'fechaFin' },
-  { key: 'libro', label: 'books', color: '#00D875', emoji: '📚', dateField: 'fechaFin' },
-  { key: 'cancion', label: 'albums', color: '#BD59F4', emoji: '🎵', dateField: 'fechaEscucha' },
+  { key: 'pelicula', label: 'films', color: '#55A6FF', dateField: 'fechaVisionado' },
+  { key: 'serie', label: 'series', color: '#FF5B83', dateField: 'fechaFin' },
+  { key: 'videojuego', label: 'games', color: '#FFC21C', dateField: 'fechaFin' },
+  { key: 'libro', label: 'books', color: '#00D875', dateField: 'fechaFin' },
+  { key: 'cancion', label: 'albums', color: '#BD59F4', dateField: 'fechaEscucha' },
 ];
 
 const YEAR = 2026;
 const PANEL = '#0D2534';
+
+function CategoryIcon({ type, color, size }: { type: ResourceType; color: string; size: number }) {
+  const Icon = iconAdapter.getIcon(type);
+  return <Icon color={color} size={size} />;
+}
 
 function Cover({
   item,
@@ -44,7 +49,7 @@ function Cover({
   item?: WrappedItem;
   color: string;
   size: number;
-  placeholder: string;
+  placeholder: ReactNode;
   rotation?: string;
 }) {
   const imageUrl = item?.contenido?.imagenUrl;
@@ -65,7 +70,11 @@ function Cover({
         <Image source={{ uri: imageUrl }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
       ) : (
         <View className="flex-1 items-center justify-center">
-          <AppText style={{ color: '#9CA3AF', fontSize: 15 }}>{placeholder}</AppText>
+          {typeof placeholder === 'string' ? (
+            <AppText style={{ color: '#9CA3AF', fontSize: 15 }}>{placeholder}</AppText>
+          ) : (
+            placeholder
+          )}
         </View>
       )}
     </View>
@@ -237,7 +246,7 @@ export default function TopFiveWrappedScreen() {
                         <>
                           <View className="items-center">
                             <View className="flex-row items-center gap-2">
-                              <AppText style={{ fontSize: 22 }}>{slide.emoji}</AppText>
+                              <CategoryIcon type={slide.key} color={slide.color} size={22} />
                               <AppText style={{ color: slide.color, fontSize: 14, fontWeight: '800', letterSpacing: 4 }}>
                                 {label.toLocaleUpperCase()}
                               </AppText>
@@ -290,12 +299,19 @@ export default function TopFiveWrappedScreen() {
                                   gap: 10,
                                 }}>
                                 <View style={{ width: cardHeight * 0.095, height: cardHeight * 0.095 }}>
-                                  <Cover item={category.featured[0]} color={category.color} size={cardHeight * 0.095} placeholder={t('wrapped.cover')} />
+                                  <Cover
+                                    item={category.featured[0]}
+                                    color={category.color}
+                                    size={cardHeight * 0.095}
+                                    placeholder={
+                                      <CategoryIcon type={category.key} color={category.color} size={cardHeight * 0.045} />
+                                    }
+                                  />
                                 </View>
                                 <AppText numberOfLines={1} style={{ flex: 1, color: '#fff', fontSize: 17, fontWeight: '800' }}>
                                   {t(`wrapped.categories.${category.label}`)}
                                 </AppText>
-                                <AppText style={{ fontSize: 20 }}>{category.emoji}</AppText>
+                                <CategoryIcon type={category.key} color={category.color} size={20} />
                                 <AppText style={{ width: 34, marginRight: 4, color: category.color, fontSize: 22, fontWeight: '900', textAlign: 'right' }}>
                                   {category.count}
                                 </AppText>
