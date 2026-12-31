@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Image, ScrollView, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -20,14 +21,14 @@ const CATEGORIES: {
   key: ResourceType;
   label: 'films' | 'series' | 'games' | 'books' | 'albums';
   color: string;
-  icon: string;
+  emoji: string;
   dateField: 'fechaVisionado' | 'fechaFin' | 'fechaEscucha';
 }[] = [
-  { key: 'pelicula', label: 'films', color: '#55A6FF', icon: 'movie-open-outline', dateField: 'fechaVisionado' },
-  { key: 'serie', label: 'series', color: '#FF5B83', icon: 'play-box-multiple-outline', dateField: 'fechaFin' },
-  { key: 'videojuego', label: 'games', color: '#FFC21C', icon: 'gamepad-variant-outline', dateField: 'fechaFin' },
-  { key: 'libro', label: 'books', color: '#00D875', icon: 'book-outline', dateField: 'fechaFin' },
-  { key: 'cancion', label: 'albums', color: '#BD59F4', icon: 'music-note', dateField: 'fechaEscucha' },
+  { key: 'pelicula', label: 'films', color: '#55A6FF', emoji: '🎬', dateField: 'fechaVisionado' },
+  { key: 'serie', label: 'series', color: '#FF5B83', emoji: '📺', dateField: 'fechaFin' },
+  { key: 'videojuego', label: 'games', color: '#FFC21C', emoji: '🎮', dateField: 'fechaFin' },
+  { key: 'libro', label: 'books', color: '#00D875', emoji: '📚', dateField: 'fechaFin' },
+  { key: 'cancion', label: 'albums', color: '#BD59F4', emoji: '🎵', dateField: 'fechaEscucha' },
 ];
 
 const YEAR = 2026;
@@ -84,6 +85,13 @@ export default function TopFiveWrappedScreen() {
   const pageWidth = Math.min(width - 24, 384);
   const cardWidth = Math.min(360, pageWidth - 8);
   const cardHeight = cardWidth * (16 / 9);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    AsyncStorage.setItem(`topfive_wrapped_2026_seen_${user.id}`, 'true').catch((error) =>
+      console.error('Error guardando que el Wrapped se ha visto:', error)
+    );
+  }, [user?.id]);
 
   const { data, isLoading } = useQuery({
     queryKey: ['wrapped', user?.id, YEAR],
@@ -229,7 +237,7 @@ export default function TopFiveWrappedScreen() {
                         <>
                           <View className="items-center">
                             <View className="flex-row items-center gap-2">
-                              <ScalableMaterialCommunityIcons name={slide.icon as any} size={22} color={slide.color} />
+                              <AppText style={{ fontSize: 22 }}>{slide.emoji}</AppText>
                               <AppText style={{ color: slide.color, fontSize: 14, fontWeight: '800', letterSpacing: 4 }}>
                                 {label.toLocaleUpperCase()}
                               </AppText>
@@ -276,7 +284,7 @@ export default function TopFiveWrappedScreen() {
                                 className="flex-row items-center"
                                 style={{
                                   height: cardHeight * 0.113,
-                                  paddingHorizontal: 5,
+                                  paddingHorizontal: 12,
                                   borderRadius: 22,
                                   backgroundColor: '#1D293B',
                                   gap: 10,
@@ -287,8 +295,8 @@ export default function TopFiveWrappedScreen() {
                                 <AppText numberOfLines={1} style={{ flex: 1, color: '#fff', fontSize: 17, fontWeight: '800' }}>
                                   {t(`wrapped.categories.${category.label}`)}
                                 </AppText>
-                                <ScalableMaterialCommunityIcons name={category.icon as any} size={20} color={category.color} />
-                                <AppText style={{ width: 30, color: category.color, fontSize: 22, fontWeight: '900', textAlign: 'right' }}>
+                                <AppText style={{ fontSize: 20 }}>{category.emoji}</AppText>
+                                <AppText style={{ width: 34, marginRight: 4, color: category.color, fontSize: 22, fontWeight: '900', textAlign: 'right' }}>
                                   {category.count}
                                 </AppText>
                               </View>
