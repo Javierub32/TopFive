@@ -49,7 +49,7 @@ export default function NotificationsScreen() {
               colors={['#43D6B2', colors.accent]}
               start={{ x: 0, y: 0.5 }}
               end={{ x: 1, y: 0.5 }}
-              className="flex-row items-center justify-between px-4 py-4">
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 16 }}>
               <View className="mr-3 flex-1">
                 <AppText style={{ color: '#fff', fontSize: 12, fontWeight: '700', letterSpacing: 1 }}>TOPFIVE · 2026</AppText>
                 <AppText className="mt-1" style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>{t('wrapped.open')}</AppText>
