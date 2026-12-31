@@ -104,8 +104,8 @@ export default function TopFiveWrappedScreen() {
           const dateEnd = `${YEAR + 1}-01-01`;
           const featured = ((response.data ?? []) as WrappedItem[])
             .filter((item) => {
-              const date = item[category.dateField];
-              return !!date && date >= dateStart && date < dateEnd && item.calificacion > 0;
+              const date = (item as unknown as Record<string, unknown>)[category.dateField];
+              return typeof date === 'string' && date >= dateStart && date < dateEnd && item.calificacion > 0;
             })
             .sort((a, b) => b.calificacion - a.calificacion)
             .slice(0, 2);
@@ -173,9 +173,7 @@ export default function TopFiveWrappedScreen() {
           }
           style={{ flexGrow: 0, width: pageWidth }}>
           {slides.map((slide, index) => {
-            const isTotal = slide.kind === 'total';
-            const isSummary = slide.kind === 'summary';
-            const color = isTotal || isSummary ? '#64E8B7' : slide.color;
+            const color = slide.kind === 'category' ? slide.color : '#64E8B7';
             const label = slide.kind === 'category' ? t(`wrapped.categories.${slide.label}`) : '';
             const titleKey = slide.kind === 'category' ? `wrapped.headlines.${slide.label}` : '';
 
@@ -221,7 +219,7 @@ export default function TopFiveWrappedScreen() {
                           </View>
                           <View style={{ height: cardHeight * 0.28, alignItems: 'center', justifyContent: 'center' }}>
                             {slide.topItems.map((entry, itemIndex) => (
-                              <View key={entry.item.id} style={{ position: 'absolute', left: itemIndex === 0 ? '17%' : '40%', top: itemIndex === 0 ? '12%' : '0%' }}>
+                              <View key={`${entry.color}-${entry.item.id}`} style={{ position: 'absolute', left: itemIndex === 0 ? '17%' : '40%', top: itemIndex === 0 ? '12%' : '0%' }}>
                                 <Cover item={entry.item} color={entry.color} size={cardWidth * 0.43} placeholder={t('wrapped.cover')} rotation={itemIndex === 0 ? '-7deg' : '0deg'} />
                               </View>
                             ))}
