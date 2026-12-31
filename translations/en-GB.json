@@ -685,6 +685,17 @@
       "games": "Video games",
       "books": "Books",
       "albums": "Albums"
+    },
+    "totalLead": "In 2026, you reviewed",
+    "totalTail": "items on TopFive!",
+    "cover": "Cover",
+    "user": "user",
+    "headlines": {
+      "films": "You watched the best films",
+      "series": "You lived through unforgettable series",
+      "games": "You played like never before",
+      "books": "You travelled to distant worlds in books",
+      "albums": "You listened to the best tracks"
     }
   }
 }
