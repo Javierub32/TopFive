@@ -153,7 +153,7 @@ export default function TopFiveWrappedScreen() {
   if (isLoading) {
     return (
       <Screen>
-        <ReturnButton route="/notifications?from=Profile" title={t('wrapped.title')} />
+        <ReturnButton route="/notifications" params={{ from: 'Profile' }} title={t('wrapped.title')} />
         <LoadingIndicator />
       </Screen>
     );
@@ -161,7 +161,7 @@ export default function TopFiveWrappedScreen() {
 
   return (
     <Screen>
-      <ReturnButton route="/notifications?from=Profile" title={t('wrapped.title')} />
+      <ReturnButton route="/notifications" params={{ from: 'Profile' }} title={t('wrapped.title')} />
       <View className="flex-1 items-center px-3 pt-2">
         <ScrollView
           ref={carouselRef}
