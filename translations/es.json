@@ -684,6 +684,17 @@
       "games": "Videojuegos",
       "books": "Libros",
       "albums": "Álbumes"
+    },
+    "totalLead": "En 2026 has reseñado",
+    "totalTail": "contenidos en TopFive!",
+    "cover": "Portada",
+    "user": "usuario",
+    "headlines": {
+      "films": "Has visto las mejores películas",
+      "series": "Has vivido cómo te dejaban marca las series",
+      "games": "Has jugado como nunca",
+      "books": "Has viajado a mundos lejanos en tus libros",
+      "albums": "Has escuchado los mejores temas"
     }
   }
 }
